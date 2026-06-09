@@ -1,0 +1,120 @@
+# Build directories
+bin/
+obj/
+dist/
+build/
+.next/
+
+# Visual Studio
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.sln.vs/
+
+# ReSharper
+.idea/
+*.sln.iml
+.resharper.user
+
+# Environment & Config
+appsettings.Development.json
+appsettings.Local.json
+.env
+.env.local
+.env.*.local
+user-secrets/
+
+# Logs
+logs/
+Logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependencies
+node_modules/
+/.yarn/cache/
+/.yarn/unplugged/
+/.yarn/build-state.yml
+/.yarn/install-state.gz
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temporary
+*.tmp
+*.temp
+*.swp
+*~
+.#*
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+*.mdf
+*.ldf
+
+# Build output
+Presentation/ASPNET/bin/
+Presentation/ASPNET/obj/
+Core/Application/bin/
+Core/Application/obj/
+Core/Domain/bin/
+Core/Domain/obj/
+Infrastructure/Infrastructure/bin/
+Infrastructure/Infrastructure/obj/
+
+# Testing
+coverage/
+.nyc_output/
+
+# IDE
+.editorconfig
+.idea/
+.vscode/settings.json
+.vscode/launch.json
+.vscode/extensions.json
+*.code-workspace
+
+# NuGet
+.nuget/
+*.nupkg
+*.snupkg
+
+# Misc
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Certificates
+*.pfx
+*.pem
+*.key
+
+# Git merge files
+*.orig
+*.BASE.*
+*.REMOTE.*
+*.LOCAL.*

@@ -1,0 +1,381 @@
+﻿const __t = (() => {
+    const D = {
+        az: {
+            phEnterName: 'Ad daxil edin',
+            vName: 'Ad tələb olunur.',
+            colName: 'Ad',
+            colDescription: 'Təsvir',
+            colCreatedAt: 'Yaradılma tarixi (UTC)',
+            tbAdd: 'Əlavə et',
+            tbEdit: 'Redaktə et',
+            tbDelete: 'Sil',
+            titleAdd: 'Təchizatçı qrupu əlavə et',
+            titleEdit: 'Təchizatçı qrupunu redaktə et',
+            titleDelete: 'Təchizatçı qrupunu silmək?',
+            swDeleteOk: 'Uğurla silindi',
+            swSaveOk: 'Uğurla saxlanıldı',
+            swClosing: 'Form bağlanacaq...',
+            swDeleteFail: 'Silinmə uğursuz oldu',
+            swSaveFail: 'Saxlama uğursuz oldu',
+            swCheckData: 'Məlumatlarınızı yoxlayın.',
+            swTryAgain: 'Yenidən cəhd edin',
+            swErrorOccurred: 'Xəta baş verdi',
+            swPleaseTryAgain: 'Zəhmət olmasa yenidən cəhd edin.',
+            swOk: 'OK'
+        },
+        en: {
+            phEnterName: 'Enter Name',
+            vName: 'Name is required.',
+            colName: 'Name',
+            colDescription: 'Description',
+            colCreatedAt: 'Created At UTC',
+            tbAdd: 'Add',
+            tbEdit: 'Edit',
+            tbDelete: 'Delete',
+            titleAdd: 'Add Vendor Group',
+            titleEdit: 'Edit Vendor Group',
+            titleDelete: 'Delete Vendor Group?',
+            swDeleteOk: 'Delete Successful',
+            swSaveOk: 'Save Successful',
+            swClosing: 'Form will be closed...',
+            swDeleteFail: 'Delete Failed',
+            swSaveFail: 'Save Failed',
+            swCheckData: 'Please check your data.',
+            swTryAgain: 'Try Again',
+            swErrorOccurred: 'An Error Occurred',
+            swPleaseTryAgain: 'Please try again.',
+            swOk: 'OK'
+        },
+        ru: {
+            phEnterName: 'Введите имя',
+            vName: 'Имя обязательно.',
+            colName: 'Имя',
+            colDescription: 'Описание',
+            colCreatedAt: 'Дата создания (UTC)',
+            tbAdd: 'Добавить',
+            tbEdit: 'Редактировать',
+            tbDelete: 'Удалить',
+            titleAdd: 'Добавить группу поставщиков',
+            titleEdit: 'Редактировать группу поставщиков',
+            titleDelete: 'Удалить группу поставщиков?',
+            swDeleteOk: 'Успешно удалено',
+            swSaveOk: 'Успешно сохранено',
+            swClosing: 'Форма будет закрыта...',
+            swDeleteFail: 'Удаление не удалось',
+            swSaveFail: 'Сохранение не удалось',
+            swCheckData: 'Проверьте ваши данные.',
+            swTryAgain: 'Попробовать снова',
+            swErrorOccurred: 'Произошла ошибка',
+            swPleaseTryAgain: 'Пожалуйста, попробуйте снова.',
+            swOk: 'OK'
+        }
+    };
+    const lang = (window.i18n && i18n.lang) ? i18n.lang() : 'az';
+    const dict = D[lang] || D.az;
+    return (k) => (dict[k] !== undefined ? dict[k] : (D.az[k] !== undefined ? D.az[k] : k));
+})();
+
+const App = {
+    setup() {
+        const state = Vue.reactive({
+            mainData: [],
+            deleteMode: false,
+            mainTitle: null,
+            id: '',
+            name: '',
+            description: '',
+            errors: {
+                name: ''
+            },
+            isSubmitting: false
+        });
+
+        const mainGridRef = Vue.ref(null);
+        const nameRef = Vue.ref(null);
+
+        const services = {
+            getMainData: async () => {
+                try {
+                    const response = await AxiosManager.get('/VendorGroup/GetVendorGroupList', {});
+                    return response;
+                } catch (error) {
+                    throw error;
+                }
+            },
+            createMainData: async (name, description, createdById) => {
+                try {
+                    const response = await AxiosManager.post('/VendorGroup/CreateVendorGroup', {
+                        name, description, createdById
+                    });
+                    return response;
+                } catch (error) {
+                    throw error;
+                }
+            },
+            updateMainData: async (id, name, description, updatedById) => {
+                try {
+                    const response = await AxiosManager.post('/VendorGroup/UpdateVendorGroup', {
+                        id, name, description, updatedById
+                    });
+                    return response;
+                } catch (error) {
+                    throw error;
+                }
+            },
+            deleteMainData: async (id, deletedById) => {
+                try {
+                    const response = await AxiosManager.post('/VendorGroup/DeleteVendorGroup', {
+                        id, deletedById
+                    });
+                    return response;
+                } catch (error) {
+                    throw error;
+                }
+            },
+        };
+
+        const methods = {
+            populateMainData: async () => {
+                const response = await services.getMainData();
+                state.mainData = response?.data?.content?.data.map(item => ({
+                    ...item,
+                    createdAtUtc: new Date(item.createdAtUtc)
+                }));
+            }
+        };
+
+        const nameText = {
+            obj: null,
+            create: () => {
+                nameText.obj = new ej.inputs.TextBox({
+                    placeholder: __t('phEnterName'),
+                });
+                nameText.obj.appendTo(nameRef.value);
+            },
+            refresh: () => {
+                if (nameText.obj) {
+                    nameText.obj.value = state.name;
+                }
+            }
+        };
+
+        Vue.watch(
+            () => state.name,
+            (newVal, oldVal) => {
+                state.errors.name = '';
+                nameText.refresh();
+            }
+        );
+
+        const handler = {
+            handleSubmit: async function () {
+                try {
+                    state.isSubmitting = true;
+                    await new Promise(resolve => setTimeout(resolve, 200));
+
+                    let isValid = true;
+
+                    // name validation
+                    if (!state.name) {
+                        state.errors.name = __t('vName');
+                        isValid = false;
+                    }
+
+                    if (!isValid) return;
+
+                    const response = state.id === ''
+                        ? await services.createMainData(state.name, state.description, StorageManager.getUserId())
+                        : state.deleteMode
+                            ? await services.deleteMainData(state.id, StorageManager.getUserId())
+                            : await services.updateMainData(state.id, state.name, state.description, StorageManager.getUserId());
+
+                    if (response.data.code === 200) {
+                        await methods.populateMainData();
+                        mainGrid.refresh();
+
+                        Swal.fire({
+                            icon: 'success',
+                            title: state.deleteMode ? __t('swDeleteOk') : __t('swSaveOk'),
+                            text: __t('swClosing'),
+                            timer: 2000,
+                            showConfirmButton: false
+                        });
+                        setTimeout(() => {
+                            mainModal.obj.hide();
+                            resetFormState();
+                        }, 2000);
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: state.deleteMode ? __t('swDeleteFail') : __t('swSaveFail'),
+                            text: response.data.message ?? __t('swCheckData'),
+                            confirmButtonText: __t('swTryAgain')
+                        });
+                    }
+
+                } catch (error) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: __t('swErrorOccurred'),
+                        text: error.response?.data?.message ?? __t('swPleaseTryAgain'),
+                        confirmButtonText: __t('swOk')
+                    });
+                } finally {
+                    state.isSubmitting = false;
+                }
+            },
+        };
+
+        const resetFormState = () => {
+            state.id = '';
+            state.name = '';
+            state.description = '';
+            state.errors = {
+                name: ''
+            };
+        };
+
+        const mainGrid = {
+            obj: null,
+            create: async (dataSource) => {
+                mainGrid.obj = new ej.grids.Grid({
+                    height: '240px',
+                    dataSource: dataSource,
+                    allowFiltering: true,
+                    allowSorting: true,
+                    allowSelection: true,
+                    allowGrouping: true,
+                    allowTextWrap: true,
+                    allowResizing: true,
+                    allowPaging: true,
+                    allowExcelExport: true,
+                    filterSettings: { type: 'CheckBox' },
+                    sortSettings: { columns: [{ field: 'createdAtUtc', direction: 'Descending' }] },
+                    pageSettings: { currentPage: 1, pageSize: 50, pageSizes: ["10", "20", "50", "100", "200", "All"] },
+                    selectionSettings: { persistSelection: true, type: 'Single' },
+                    autoFit: true,
+                    showColumnMenu: true,
+                    gridLines: 'Horizontal',
+                    columns: [
+                        { type: 'checkbox', width: 60 },
+                        {
+                            field: 'id', isPrimaryKey: true, headerText: 'Id', visible: false
+                        },
+                        { field: 'name', headerText: __t('colName'), width: 200, minWidth: 200 },
+                        { field: 'description', headerText: __t('colDescription'), width: 400, minWidth: 400 },
+                        { field: 'createdAtUtc', headerText: __t('colCreatedAt'), width: 150, format: 'yyyy-MM-dd HH:mm' }
+                    ],
+                    toolbar: [
+                        'ExcelExport', 'Search',
+                        { type: 'Separator' },
+                        { text: __t('tbAdd'), tooltipText: __t('tbAdd'), prefixIcon: 'e-add', id: 'AddCustom' },
+                        { text: __t('tbEdit'), tooltipText: __t('tbEdit'), prefixIcon: 'e-edit', id: 'EditCustom' },
+                        { text: __t('tbDelete'), tooltipText: __t('tbDelete'), prefixIcon: 'e-delete', id: 'DeleteCustom' },
+                        { type: 'Separator' },
+                    ],
+                    beforeDataBound: () => { },
+                    dataBound: function () {
+                        mainGrid.obj.toolbarModule.enableItems(['EditCustom', 'DeleteCustom'], false);
+                        mainGrid.obj.autoFitColumns(['name', 'description', 'createdAtUtc']);
+                    },
+                    excelExportComplete: () => { },
+                    rowSelected: () => {
+                        if (mainGrid.obj.getSelectedRecords().length == 1) {
+                            mainGrid.obj.toolbarModule.enableItems(['EditCustom', 'DeleteCustom'], true);
+                        } else {
+                            mainGrid.obj.toolbarModule.enableItems(['EditCustom', 'DeleteCustom'], false);
+                        }
+                    },
+                    rowDeselected: () => {
+                        if (mainGrid.obj.getSelectedRecords().length == 1) {
+                            mainGrid.obj.toolbarModule.enableItems(['EditCustom', 'DeleteCustom'], true);
+                        } else {
+                            mainGrid.obj.toolbarModule.enableItems(['EditCustom', 'DeleteCustom'], false);
+                        }
+                    },
+                    rowSelecting: () => {
+                        if (mainGrid.obj.getSelectedRecords().length) {
+                            mainGrid.obj.clearSelection();
+                        }
+                    },
+                    toolbarClick: async (args) => {
+                        if (args.item.id === 'MainGrid_excelexport') {
+                            mainGrid.obj.excelExport();
+                        }
+
+                        if (args.item.id === 'AddCustom') {
+                            state.deleteMode = false;
+                            state.mainTitle = __t('titleAdd');
+                            resetFormState();
+                            mainModal.obj.show();
+                        }
+
+                        if (args.item.id === 'EditCustom') {
+                            state.deleteMode = false;
+                            if (mainGrid.obj.getSelectedRecords().length) {
+                                const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
+                                state.mainTitle = __t('titleEdit');
+                                state.id = selectedRecord.id ?? '';
+                                state.name = selectedRecord.name ?? '';
+                                state.description = selectedRecord.description ?? '';
+                                mainModal.obj.show();
+                            }
+                        }
+
+                        if (args.item.id === 'DeleteCustom') {
+                            state.deleteMode = true;
+                            if (mainGrid.obj.getSelectedRecords().length) {
+                                const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
+                                state.mainTitle = __t('titleDelete');
+                                state.id = selectedRecord.id ?? '';
+                                state.name = selectedRecord.name ?? '';
+                                state.description = selectedRecord.description ?? '';
+                                mainModal.obj.show();
+                            }
+                        }
+                    }
+                });
+
+                mainGrid.obj.appendTo(mainGridRef.value);
+            },
+            refresh: () => {
+                mainGrid.obj.setProperties({ dataSource: state.mainData });
+            }
+        };
+
+        const mainModal = {
+            obj: null,
+            create: () => {
+                mainModal.obj = new bootstrap.Modal(document.getElementById('MainModal'), {
+                    backdrop: 'static',
+                    keyboard: false
+                });
+            }
+        };
+
+        Vue.onMounted(async () => {
+            try {
+                await SecurityManager.authorizePage(['VendorGroups']);
+                await SecurityManager.validateToken();
+
+                await methods.populateMainData();
+                await mainGrid.create(state.mainData);
+                nameText.create();
+                mainModal.create();
+            } catch (e) {
+                console.error('page init error:', e);
+            } finally {
+                
+            }
+        });
+
+        return {
+            mainGridRef,
+            nameRef,
+            state,
+            handler,
+        };
+    }
+};
+
+Vue.createApp(App).mount('#app');

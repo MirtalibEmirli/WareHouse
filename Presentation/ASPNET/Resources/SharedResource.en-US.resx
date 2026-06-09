@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common.PleaseWait" xml:space="preserve"><value>Please wait...</value></data>
+  <data name="Common.Or" xml:space="preserve"><value>- OR -</value></data>
+  <data name="Common.RememberMe" xml:space="preserve"><value>Remember Me</value></data>
+  <data name="Common.Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Common.Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Common.Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Common.Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Common.Create" xml:space="preserve"><value>Create</value></data>
+  <data name="Common.Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Common.Submit" xml:space="preserve"><value>Submit</value></data>
+  <data name="Common.Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Common.Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Common.Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="Nav.Profile" xml:space="preserve"><value>Profile</value></data>
+  <data name="Nav.Logout" xml:space="preserve"><value>Log Out</value></data>
+  <data name="Nav.Currency" xml:space="preserve"><value>Currency: </value></data>
+  <data name="Field.User" xml:space="preserve"><value>User</value></data>
+  <data name="Field.Role" xml:space="preserve"><value>Role</value></data>
+  <data name="Field.Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Field.Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Field.ConfirmPassword" xml:space="preserve"><value>Confirm Password</value></data>
+  <data name="Field.Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Auth.Login.Title" xml:space="preserve"><value>Login</value></data>
+  <data name="Auth.Login.Button" xml:space="preserve"><value>Log In</value></data>
+  <data name="Auth.Login.ForgotPassword" xml:space="preserve"><value>Forgot Password</value></data>
+  <data name="Auth.Login.RegisterLink" xml:space="preserve"><value>Register a new membership</value></data>
+  <data name="Auth.Login.PasswordPlaceholder" xml:space="preserve"><value>Password</value></data>
+  <data name="Auth.Login.SignInFacebook" xml:space="preserve"><value>Sign in using Facebook</value></data>
+  <data name="Auth.Login.SignInGoogle" xml:space="preserve"><value>Sign in using Google+</value></data>
+  <data name="Auth.Register.Title" xml:space="preserve"><value>Register</value></data>
+  <data name="Auth.Register.Button" xml:space="preserve"><value>Register</value></data>
+  <data name="Auth.Register.EmailPlaceholder" xml:space="preserve"><value>Enter Email</value></data>
+  <data name="Auth.Register.CompanyPlaceholder" xml:space="preserve"><value>Enter Company Name</value></data>
+  <data name="Auth.Register.FirstNamePlaceholder" xml:space="preserve"><value>Enter First Name</value></data>
+  <data name="Auth.Register.LastNamePlaceholder" xml:space="preserve"><value>Enter Last Name</value></data>
+  <data name="Auth.Register.PasswordPlaceholder" xml:space="preserve"><value>Enter Password</value></data>
+  <data name="Auth.Register.ConfirmPasswordPlaceholder" xml:space="preserve"><value>Re-type Password</value></data>
+  <data name="Auth.Register.SignUpFacebook" xml:space="preserve"><value>Sign up using Facebook</value></data>
+  <data name="Auth.Register.SignUpGoogle" xml:space="preserve"><value>Sign up using Google+</value></data>
+  <data name="Auth.Register.ForgotLink" xml:space="preserve"><value>I forgot my password</value></data>
+  <data name="Auth.Register.HaveMembership" xml:space="preserve"><value>I already have a membership</value></data>
+  <data name="Auth.EmailConfirm.Title" xml:space="preserve"><value>Email Confirm</value></data>
+  <data name="Auth.EmailConfirm.InProgress" xml:space="preserve"><value>Email confirmation is in progress.</value></data>
+  <data name="Auth.ForgotPassword.Title" xml:space="preserve"><value>Forgot Password</value></data>
+  <data name="Auth.ForgotPassword.Button" xml:space="preserve"><value>Reset</value></data>
+  <data name="Auth.ForgotPasswordConfirm.Title" xml:space="preserve"><value>Forgot Password Confirmation</value></data>
+  <data name="Auth.ForgotPasswordConfirm.Heading" xml:space="preserve"><value>Forgot Password Confirm</value></data>
+  <data name="Auth.ForgotPasswordConfirm.InProgress" xml:space="preserve"><value>Password reset is in progress.</value></data>
+  <data name="Auth.Logout.Title" xml:space="preserve"><value>Logout</value></data>
+  <data name="Auth.Logout.Button" xml:space="preserve"><value>Log Out</value></data>
+  <data name="Auth.Logout.Confirm1" xml:space="preserve"><value>Are you sure you want to log out?</value></data>
+  <data name="Auth.Logout.Confirm2" xml:space="preserve"><value>Click the button below to confirm and log out completely.</value></data>
+  <data name="Dashboard.Title" xml:space="preserve"><value>Default Dashboard</value></data>
+  <data name="Dashboard.Sales" xml:space="preserve"><value>Sales</value></data>
+  <data name="Dashboard.SalesReturn" xml:space="preserve"><value>Sales Rtrn.</value></data>
+  <data name="Dashboard.Purchase" xml:space="preserve"><value>Purchase</value></data>
+  <data name="Dashboard.PurchaseReturn" xml:space="preserve"><value>Purchase Rtrn.</value></data>
+  <data name="Dashboard.DeliveryOrder" xml:space="preserve"><value>Delivery Order</value></data>
+  <data name="Dashboard.GoodsReceive" xml:space="preserve"><value>Goods Receive</value></data>
+  <data name="Dashboard.TransferOut" xml:space="preserve"><value>Transfer Out</value></data>
+  <data name="Dashboard.TransferIn" xml:space="preserve"><value>Transfer In</value></data>
+  <data name="Dashboard.Qty" xml:space="preserve"><value>Qty.</value></data>
+  <data name="Dashboard.CustomerGroup" xml:space="preserve"><value>Customer Group</value></data>
+  <data name="Dashboard.VendorGroup" xml:space="preserve"><value>Vendor Group</value></data>
+  <data name="Dashboard.CustomerCategory" xml:space="preserve"><value>Customer Category</value></data>
+  <data name="Dashboard.VendorCategory" xml:space="preserve"><value>Vendor Category</value></data>
+  <data name="Dashboard.LatestSales" xml:space="preserve"><value>Latest Sales</value></data>
+  <data name="Dashboard.LatestPurchase" xml:space="preserve"><value>Latest Purchase</value></data>
+  <data name="Dashboard.InventoryStock" xml:space="preserve"><value>Inventory Stock</value></data>
+  <data name="Dashboard.InventoryTransaction" xml:space="preserve"><value>Inventory Transaction</value></data>
+  <data name="Dashboard.LinkSales" xml:space="preserve"><value>Sales</value></data>
+  <data name="Dashboard.LinkPurchases" xml:space="preserve"><value>Purchases</value></data>
+  <data name="Dashboard.LinkStocks" xml:space="preserve"><value>Stocks</value></data>
+  <data name="Dashboard.LinkTransactions" xml:space="preserve"><value>Transactions</value></data>
+</root>

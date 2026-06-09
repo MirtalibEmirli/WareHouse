@@ -1,0 +1,20 @@
+﻿@page
+@{
+    var __uic = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    string T(string az, string en, string ru) => __uic == "en" ? en : (__uic == "ru" ? ru : az);
+    ViewData["Title"] = T("Satış hesabatı siyahısı", "Sales Report List", "Список отчетов по продажам");
+}
+
+<div id="app" v-cloak>
+    <div class="row">
+        <div class="col-12">
+            <div class="grid-container">
+                <div ref="mainGridRef"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/FrontEnd/Pages/SalesReports/SalesReportList.cshtml.js"></script>
+}

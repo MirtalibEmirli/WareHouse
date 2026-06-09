@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common.PleaseWait" xml:space="preserve"><value>Пожалуйста, подождите...</value></data>
+  <data name="Common.Or" xml:space="preserve"><value>- ИЛИ -</value></data>
+  <data name="Common.RememberMe" xml:space="preserve"><value>Запомнить меня</value></data>
+  <data name="Common.Save" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="Common.Cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="Common.Delete" xml:space="preserve"><value>Удалить</value></data>
+  <data name="Common.Edit" xml:space="preserve"><value>Редактировать</value></data>
+  <data name="Common.Create" xml:space="preserve"><value>Создать</value></data>
+  <data name="Common.Search" xml:space="preserve"><value>Поиск</value></data>
+  <data name="Common.Submit" xml:space="preserve"><value>Отправить</value></data>
+  <data name="Common.Back" xml:space="preserve"><value>Назад</value></data>
+  <data name="Common.Home" xml:space="preserve"><value>Главная</value></data>
+  <data name="Common.Reset" xml:space="preserve"><value>Сбросить</value></data>
+  <data name="Nav.Profile" xml:space="preserve"><value>Профиль</value></data>
+  <data name="Nav.Logout" xml:space="preserve"><value>Выход</value></data>
+  <data name="Nav.Currency" xml:space="preserve"><value>Валюта: </value></data>
+  <data name="Field.User" xml:space="preserve"><value>Пользователь</value></data>
+  <data name="Field.Role" xml:space="preserve"><value>Роль</value></data>
+  <data name="Field.Email" xml:space="preserve"><value>Эл. почта</value></data>
+  <data name="Field.Password" xml:space="preserve"><value>Пароль</value></data>
+  <data name="Field.ConfirmPassword" xml:space="preserve"><value>Подтвердите пароль</value></data>
+  <data name="Field.Dashboard" xml:space="preserve"><value>Панель управления</value></data>
+  <data name="Auth.Login.Title" xml:space="preserve"><value>Вход</value></data>
+  <data name="Auth.Login.Button" xml:space="preserve"><value>Войти</value></data>
+  <data name="Auth.Login.ForgotPassword" xml:space="preserve"><value>Забыли пароль?</value></data>
+  <data name="Auth.Login.RegisterLink" xml:space="preserve"><value>Зарегистрировать новый аккаунт</value></data>
+  <data name="Auth.Login.PasswordPlaceholder" xml:space="preserve"><value>Пароль</value></data>
+  <data name="Auth.Login.SignInFacebook" xml:space="preserve"><value>Войти через Facebook</value></data>
+  <data name="Auth.Login.SignInGoogle" xml:space="preserve"><value>Войти через Google+</value></data>
+  <data name="Auth.Register.Title" xml:space="preserve"><value>Регистрация</value></data>
+  <data name="Auth.Register.Button" xml:space="preserve"><value>Зарегистрироваться</value></data>
+  <data name="Auth.Register.EmailPlaceholder" xml:space="preserve"><value>Введите эл. почту</value></data>
+  <data name="Auth.Register.CompanyPlaceholder" xml:space="preserve"><value>Введите название компании</value></data>
+  <data name="Auth.Register.FirstNamePlaceholder" xml:space="preserve"><value>Введите имя</value></data>
+  <data name="Auth.Register.LastNamePlaceholder" xml:space="preserve"><value>Введите фамилию</value></data>
+  <data name="Auth.Register.PasswordPlaceholder" xml:space="preserve"><value>Введите пароль</value></data>
+  <data name="Auth.Register.ConfirmPasswordPlaceholder" xml:space="preserve"><value>Повторите пароль</value></data>
+  <data name="Auth.Register.SignUpFacebook" xml:space="preserve"><value>Регистрация через Facebook</value></data>
+  <data name="Auth.Register.SignUpGoogle" xml:space="preserve"><value>Регистрация через Google+</value></data>
+  <data name="Auth.Register.ForgotLink" xml:space="preserve"><value>Я забыл пароль</value></data>
+  <data name="Auth.Register.HaveMembership" xml:space="preserve"><value>У меня уже есть аккаунт</value></data>
+  <data name="Auth.EmailConfirm.Title" xml:space="preserve"><value>Подтверждение эл. почты</value></data>
+  <data name="Auth.EmailConfirm.InProgress" xml:space="preserve"><value>Идёт подтверждение эл. почты.</value></data>
+  <data name="Auth.ForgotPassword.Title" xml:space="preserve"><value>Восстановление пароля</value></data>
+  <data name="Auth.ForgotPassword.Button" xml:space="preserve"><value>Сбросить</value></data>
+  <data name="Auth.ForgotPasswordConfirm.Title" xml:space="preserve"><value>Подтверждение сброса пароля</value></data>
+  <data name="Auth.ForgotPasswordConfirm.Heading" xml:space="preserve"><value>Подтверждение сброса пароля</value></data>
+  <data name="Auth.ForgotPasswordConfirm.InProgress" xml:space="preserve"><value>Идёт сброс пароля.</value></data>
+  <data name="Auth.Logout.Title" xml:space="preserve"><value>Выход</value></data>
+  <data name="Auth.Logout.Button" xml:space="preserve"><value>Выйти</value></data>
+  <data name="Auth.Logout.Confirm1" xml:space="preserve"><value>Вы уверены, что хотите выйти?</value></data>
+  <data name="Auth.Logout.Confirm2" xml:space="preserve"><value>Нажмите кнопку ниже, чтобы подтвердить и полностью выйти.</value></data>
+  <data name="Dashboard.Title" xml:space="preserve"><value>Панель управления</value></data>
+  <data name="Dashboard.Sales" xml:space="preserve"><value>Продажи</value></data>
+  <data name="Dashboard.SalesReturn" xml:space="preserve"><value>Возв. прод.</value></data>
+  <data name="Dashboard.Purchase" xml:space="preserve"><value>Закупки</value></data>
+  <data name="Dashboard.PurchaseReturn" xml:space="preserve"><value>Возв. зак.</value></data>
+  <data name="Dashboard.DeliveryOrder" xml:space="preserve"><value>Заказ на доставку</value></data>
+  <data name="Dashboard.GoodsReceive" xml:space="preserve"><value>Приём товаров</value></data>
+  <data name="Dashboard.TransferOut" xml:space="preserve"><value>Перемещение (исход.)</value></data>
+  <data name="Dashboard.TransferIn" xml:space="preserve"><value>Перемещение (вход.)</value></data>
+  <data name="Dashboard.Qty" xml:space="preserve"><value>Кол-во</value></data>
+  <data name="Dashboard.CustomerGroup" xml:space="preserve"><value>Группа клиентов</value></data>
+  <data name="Dashboard.VendorGroup" xml:space="preserve"><value>Группа поставщиков</value></data>
+  <data name="Dashboard.CustomerCategory" xml:space="preserve"><value>Категория клиентов</value></data>
+  <data name="Dashboard.VendorCategory" xml:space="preserve"><value>Категория поставщиков</value></data>
+  <data name="Dashboard.LatestSales" xml:space="preserve"><value>Последние продажи</value></data>
+  <data name="Dashboard.LatestPurchase" xml:space="preserve"><value>Последние закупки</value></data>
+  <data name="Dashboard.InventoryStock" xml:space="preserve"><value>Складские остатки</value></data>
+  <data name="Dashboard.InventoryTransaction" xml:space="preserve"><value>Складская операция</value></data>
+  <data name="Dashboard.LinkSales" xml:space="preserve"><value>Продажи</value></data>
+  <data name="Dashboard.LinkPurchases" xml:space="preserve"><value>Закупки</value></data>
+  <data name="Dashboard.LinkStocks" xml:space="preserve"><value>Остатки</value></data>
+  <data name="Dashboard.LinkTransactions" xml:space="preserve"><value>Операции</value></data>
+</root>

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common.PleaseWait" xml:space="preserve"><value>Zəhmət olmasa gözləyin...</value></data>
+  <data name="Common.Or" xml:space="preserve"><value>- VƏ YA -</value></data>
+  <data name="Common.RememberMe" xml:space="preserve"><value>Məni xatırla</value></data>
+  <data name="Common.Save" xml:space="preserve"><value>Yadda saxla</value></data>
+  <data name="Common.Cancel" xml:space="preserve"><value>Ləğv et</value></data>
+  <data name="Common.Delete" xml:space="preserve"><value>Sil</value></data>
+  <data name="Common.Edit" xml:space="preserve"><value>Redaktə et</value></data>
+  <data name="Common.Create" xml:space="preserve"><value>Yarat</value></data>
+  <data name="Common.Search" xml:space="preserve"><value>Axtar</value></data>
+  <data name="Common.Submit" xml:space="preserve"><value>Göndər</value></data>
+  <data name="Common.Back" xml:space="preserve"><value>Geri</value></data>
+  <data name="Common.Home" xml:space="preserve"><value>Ana səhifə</value></data>
+  <data name="Common.Reset" xml:space="preserve"><value>Sıfırla</value></data>
+  <data name="Nav.Profile" xml:space="preserve"><value>Profil</value></data>
+  <data name="Nav.Logout" xml:space="preserve"><value>Çıxış</value></data>
+  <data name="Nav.Currency" xml:space="preserve"><value>Valyuta: </value></data>
+  <data name="Field.User" xml:space="preserve"><value>İstifadəçi</value></data>
+  <data name="Field.Role" xml:space="preserve"><value>Rol</value></data>
+  <data name="Field.Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Field.Password" xml:space="preserve"><value>Şifrə</value></data>
+  <data name="Field.ConfirmPassword" xml:space="preserve"><value>Şifrəni təsdiqlə</value></data>
+  <data name="Field.Dashboard" xml:space="preserve"><value>İdarə paneli</value></data>
+  <data name="Auth.Login.Title" xml:space="preserve"><value>Daxil ol</value></data>
+  <data name="Auth.Login.Button" xml:space="preserve"><value>Daxil ol</value></data>
+  <data name="Auth.Login.ForgotPassword" xml:space="preserve"><value>Şifrəni unutmusan?</value></data>
+  <data name="Auth.Login.RegisterLink" xml:space="preserve"><value>Yeni hesab yarat</value></data>
+  <data name="Auth.Login.PasswordPlaceholder" xml:space="preserve"><value>Şifrə</value></data>
+  <data name="Auth.Login.SignInFacebook" xml:space="preserve"><value>Facebook ilə daxil ol</value></data>
+  <data name="Auth.Login.SignInGoogle" xml:space="preserve"><value>Google+ ilə daxil ol</value></data>
+  <data name="Auth.Register.Title" xml:space="preserve"><value>Qeydiyyat</value></data>
+  <data name="Auth.Register.Button" xml:space="preserve"><value>Qeydiyyatdan keç</value></data>
+  <data name="Auth.Register.EmailPlaceholder" xml:space="preserve"><value>Email daxil edin</value></data>
+  <data name="Auth.Register.CompanyPlaceholder" xml:space="preserve"><value>Şirkət adını daxil edin</value></data>
+  <data name="Auth.Register.FirstNamePlaceholder" xml:space="preserve"><value>Adı daxil edin</value></data>
+  <data name="Auth.Register.LastNamePlaceholder" xml:space="preserve"><value>Soyadı daxil edin</value></data>
+  <data name="Auth.Register.PasswordPlaceholder" xml:space="preserve"><value>Şifrəni daxil edin</value></data>
+  <data name="Auth.Register.ConfirmPasswordPlaceholder" xml:space="preserve"><value>Şifrəni təkrar daxil edin</value></data>
+  <data name="Auth.Register.SignUpFacebook" xml:space="preserve"><value>Facebook ilə qeydiyyat</value></data>
+  <data name="Auth.Register.SignUpGoogle" xml:space="preserve"><value>Google+ ilə qeydiyyat</value></data>
+  <data name="Auth.Register.ForgotLink" xml:space="preserve"><value>Şifrəmi unutmuşam</value></data>
+  <data name="Auth.Register.HaveMembership" xml:space="preserve"><value>Artıq hesabım var</value></data>
+  <data name="Auth.EmailConfirm.Title" xml:space="preserve"><value>Email təsdiqi</value></data>
+  <data name="Auth.EmailConfirm.InProgress" xml:space="preserve"><value>Email təsdiqi icra olunur.</value></data>
+  <data name="Auth.ForgotPassword.Title" xml:space="preserve"><value>Şifrəni unutmusan</value></data>
+  <data name="Auth.ForgotPassword.Button" xml:space="preserve"><value>Sıfırla</value></data>
+  <data name="Auth.ForgotPasswordConfirm.Title" xml:space="preserve"><value>Şifrə sıfırlama təsdiqi</value></data>
+  <data name="Auth.ForgotPasswordConfirm.Heading" xml:space="preserve"><value>Şifrə sıfırlama təsdiqi</value></data>
+  <data name="Auth.ForgotPasswordConfirm.InProgress" xml:space="preserve"><value>Şifrə sıfırlanması icra olunur.</value></data>
+  <data name="Auth.Logout.Title" xml:space="preserve"><value>Çıxış</value></data>
+  <data name="Auth.Logout.Button" xml:space="preserve"><value>Çıxış et</value></data>
+  <data name="Auth.Logout.Confirm1" xml:space="preserve"><value>Çıxış etmək istədiyinizə əminsiniz?</value></data>
+  <data name="Auth.Logout.Confirm2" xml:space="preserve"><value>Tam çıxış etmək üçün aşağıdakı düyməni klikləyin.</value></data>
+  <data name="Dashboard.Title" xml:space="preserve"><value>İdarə paneli</value></data>
+  <data name="Dashboard.Sales" xml:space="preserve"><value>Satış</value></data>
+  <data name="Dashboard.SalesReturn" xml:space="preserve"><value>Satış qayt.</value></data>
+  <data name="Dashboard.Purchase" xml:space="preserve"><value>Alış</value></data>
+  <data name="Dashboard.PurchaseReturn" xml:space="preserve"><value>Alış qayt.</value></data>
+  <data name="Dashboard.DeliveryOrder" xml:space="preserve"><value>Çatdırılma sifarişi</value></data>
+  <data name="Dashboard.GoodsReceive" xml:space="preserve"><value>Mal qəbulu</value></data>
+  <data name="Dashboard.TransferOut" xml:space="preserve"><value>Transfer (çıxış)</value></data>
+  <data name="Dashboard.TransferIn" xml:space="preserve"><value>Transfer (giriş)</value></data>
+  <data name="Dashboard.Qty" xml:space="preserve"><value>Sayı</value></data>
+  <data name="Dashboard.CustomerGroup" xml:space="preserve"><value>Müştəri qrupu</value></data>
+  <data name="Dashboard.VendorGroup" xml:space="preserve"><value>Təchizatçı qrupu</value></data>
+  <data name="Dashboard.CustomerCategory" xml:space="preserve"><value>Müştəri kateqoriyası</value></data>
+  <data name="Dashboard.VendorCategory" xml:space="preserve"><value>Təchizatçı kateqoriyası</value></data>
+  <data name="Dashboard.LatestSales" xml:space="preserve"><value>Son satışlar</value></data>
+  <data name="Dashboard.LatestPurchase" xml:space="preserve"><value>Son alışlar</value></data>
+  <data name="Dashboard.InventoryStock" xml:space="preserve"><value>Anbar qalığı</value></data>
+  <data name="Dashboard.InventoryTransaction" xml:space="preserve"><value>Anbar əməliyyatı</value></data>
+  <data name="Dashboard.LinkSales" xml:space="preserve"><value>Satış</value></data>
+  <data name="Dashboard.LinkPurchases" xml:space="preserve"><value>Alışlar</value></data>
+  <data name="Dashboard.LinkStocks" xml:space="preserve"><value>Qalıqlar</value></data>
+  <data name="Dashboard.LinkTransactions" xml:space="preserve"><value>Əməliyyatlar</value></data>
+</root>

@@ -1,0 +1,185 @@
+﻿@page
+@{
+    ViewData["Title"] = L["Dashboard.Title"].Value;
+}
+
+<div id="app" v-cloak>
+    <div class="form-card" id="formcard">
+        <div class="container-fluid pt-4 px-4">
+            <div class="row g-4">
+                <div class="col-sm-6 col-xl-3">
+                    <div class="bg-white rounded d-flex align-items-center justify-content-between p-4">
+                        <i class="fas fa-chart-line fa-3x" style="color: #E94649;"></i>
+                        <div class="ms-3">
+                            <p class="mb-2">@L["Dashboard.Sales"]</p>
+                            <h6 class="mb-0 text-end"><span ref="cardSalesQtyRef"></span> @L["Dashboard.Qty"]</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="bg-white rounded d-flex align-items-center justify-content-between p-4">
+                        <i class="fas fa-undo-alt fa-3x" style="color: #F6B53F;"></i>
+                        <div class="ms-3">
+                            <p class="mb-2">@L["Dashboard.SalesReturn"]</p>
+                            <h6 class="mb-0 text-end"><span ref="cardSalesReturnQtyRef"></span> @L["Dashboard.Qty"]</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="bg-white rounded d-flex align-items-center justify-content-between p-4">
+                        <i class="fas fa-shopping-cart fa-3x text-primary"></i>
+                        <div class="ms-3">
+                            <p class="mb-2">@L["Dashboard.Purchase"]</p>
+                            <h6 class="mb-0 text-end"><span ref="cardPurchaseQtyRef"></span> @L["Dashboard.Qty"]</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="bg-white rounded d-flex align-items-center justify-content-between p-4">
+                        <i class="fas fa-undo fa-3x" style="color: #C4C24A;"></i>
+                        <div class="ms-3">
+                            <p class="mb-2">@L["Dashboard.PurchaseReturn"]</p>
+                            <h6 class="mb-0 text-end"><span ref="cardPurchaseReturnQtyRef"></span> @L["Dashboard.Qty"]</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid pt-4 px-4">
+            <div class="row g-4">
+                <div class="col-sm-6 col-xl-3">
+                    <div class="bg-white rounded d-flex align-items-center justify-content-between p-4">
+                        <i class="fas fa-truck fa-3x" style="color: #C4C24A;"></i>
+                        <div class="ms-3">
+                            <p class="mb-2">@L["Dashboard.DeliveryOrder"]</p>
+                            <h6 class="mb-0 text-end"><span ref="cardDeliveryOrderQtyRef"></span> @L["Dashboard.Qty"]</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="bg-white rounded d-flex align-items-center justify-content-between p-4">
+                        <i class="fas fa-boxes fa-3x text-primary"></i>
+                        <div class="ms-3">
+                            <p class="mb-2">@L["Dashboard.GoodsReceive"]</p>
+                            <h6 class="mb-0 text-end"><span ref="cardGoodsReceiveQtyRef"></span> @L["Dashboard.Qty"]</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="bg-white rounded d-flex align-items-center justify-content-between p-4">
+                        <i class="fas fa-sign-out-alt fa-3x" style="color: #F6B53F;"></i>
+                        <div class="ms-3">
+                            <p class="mb-2">@L["Dashboard.TransferOut"]</p>
+                            <h6 class="mb-0 text-end"><span ref="cardTransferOutQtyRef"></span> @L["Dashboard.Qty"]</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="bg-white rounded d-flex align-items-center justify-content-between p-4">
+                        <i class="fas fa-sign-in-alt fa-3x" style="color: #E94649"></i>
+                        <div class="ms-3">
+                            <p class="mb-2">@L["Dashboard.TransferIn"]</p>
+                            <h6 class="mb-0 text-end"><span ref="cardTransferInQtyRef"></span> @L["Dashboard.Qty"]</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid pt-4 px-4">
+            <div class="row g-4">
+                <div class="col-sm-12 col-xl-6">
+                    <div class="bg-white text-center rounded p-4">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <h6 class="mb-0">@L["Dashboard.CustomerGroup"]</h6>
+                            <a href="/SalesReports/SalesReportList">@L["Dashboard.LinkSales"]</a>
+                        </div>
+                        <div ref="customerGroupChartRef" align="center"></div>
+                    </div>
+                </div>
+                <div class="col-sm-12 col-xl-6">
+                    <div class="bg-white text-center rounded p-4">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <h6 class="mb-0">@L["Dashboard.VendorGroup"]</h6>
+                            <a href="/PurchaseReports/PurchaseReportList">@L["Dashboard.LinkPurchases"]</a>
+                        </div>
+                        <div ref="vendorGroupChartRef" align="center"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid pt-4 px-4">
+            <div class="row g-4">
+                <div class="col-sm-12 col-xl-6">
+                    <div class="bg-white text-center rounded p-4">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <h6 class="mb-0">@L["Dashboard.CustomerCategory"]</h6>
+                            <a href="/SalesReports/SalesReportList">@L["Dashboard.LinkSales"]</a>
+                        </div>
+                        <div ref="customerCategoryChartRef" align="center"></div>
+                    </div>
+                </div>
+                <div class="col-sm-12 col-xl-6">
+                    <div class="bg-white text-center rounded p-4">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <h6 class="mb-0">@L["Dashboard.VendorCategory"]</h6>
+                            <a href="/PurchaseReports/PurchaseReportList">@L["Dashboard.LinkPurchases"]</a>
+                        </div>
+                        <div ref="vendorCategoryChartRef" align="center"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid pt-4 px-4">
+            <div class="row g-4">
+                <div class="col-sm-12 col-xl-6">
+                    <div class="bg-white text-center rounded p-4">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <h6 class="mb-0">@L["Dashboard.LatestSales"]</h6>
+                            <a href="/SalesOrders/SalesOrderList">@L["Dashboard.LinkSales"]</a>
+                        </div>
+                        <div ref="salesOrderGridRef" align="center"></div>
+                    </div>
+                </div>
+                <div class="col-sm-12 col-xl-6">
+                    <div class="bg-white text-center rounded p-4">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <h6 class="mb-0">@L["Dashboard.LatestPurchase"]</h6>
+                            <a href="/PurchaseOrders/PurchaseOrderList">@L["Dashboard.LinkPurchases"]</a>
+                        </div>
+                        <div ref="purchaseOrderGridRef" align="center"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid pt-4 px-4">
+            <div class="row g-4">
+                <div class="col-sm-12 col-xl-12">
+                    <div class="bg-white text-center rounded p-4">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <h6 class="mb-0">@L["Dashboard.InventoryStock"]</h6>
+                            <a href="/StockReports/StockReportList">@L["Dashboard.LinkStocks"]</a>
+                        </div>
+                        <div ref="stockChartRef" align="center"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid pt-4 px-4">
+            <div class="row g-4 mb-4">
+                <div class="col-sm-12 col-xl-12">
+                    <div class="bg-white text-center rounded p-4">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <h6 class="mb-0">@L["Dashboard.InventoryTransaction"]</h6>
+                            <a href="/TransactionReports/TransactionReportList">@L["Dashboard.LinkTransactions"]</a>
+                        </div>
+                        <div ref="inventoryTransactionGridRef" align="center"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/FrontEnd/Pages/Dashboards/DefaultDashboard.cshtml.js"></script>
+}

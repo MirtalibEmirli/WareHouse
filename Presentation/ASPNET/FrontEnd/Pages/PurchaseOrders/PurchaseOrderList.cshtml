@@ -1,0 +1,144 @@
+﻿@page
+@{
+    var __uic = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    string T(string az, string en, string ru) => __uic == "en" ? en : (__uic == "ru" ? ru : az);
+    ViewData["Title"] = T("Alış sifarişləri siyahısı", "Purchase Order List", "Список заказов на закупку");
+}
+
+<div id="app" v-cloak>
+    <div class="row">
+        <div class="col-12">
+            <div class="grid-container">
+                <div ref="mainGridRef"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" ref="mainModalRef" id="MainModal" aria-hidden="true" tabindex="-1" data-bs-focus="false" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">{{ state.mainTitle }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" v-model="state.id" id="Id" name="Id" />
+                    <form id="MainForm">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5>@T("Əsas məlumat", "Main Info", "Основная информация")</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row mb-2">
+                                            <div class="col-md-6">
+                                                <label for="OrderDate">@T("Sifariş tarixi", "Order Date", "Дата заказа")</label>
+                                                <input ref="orderDateRef" />
+                                                <label class="text-danger">{{ state.errors.orderDate }}</label>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="Number">@T("Nömrə", "Number", "Номер")</label>
+                                                <input ref="numberRef" v-model="state.number" readonly>
+                                            </div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col-md-6">
+                                                <label for="VendorId">@T("Təchizatçı", "Vendor", "Поставщик")</label>
+                                                <div ref="vendorIdRef"></div>
+                                                <label class="text-danger">{{ state.errors.vendorId }}</label>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="TaxId">@T("Vergi", "Tax", "Налог")</label>
+                                                <div ref="taxIdRef"></div>
+                                                <label class="text-danger">{{ state.errors.taxId }}</label>
+                                            </div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col-md-6">
+                                                <label for="OrderStatus">@T("Sifariş statusu", "Order Status", "Статус заказа")</label>
+                                                <div ref="orderStatusRef"></div>
+                                                <label class="text-danger">{{ state.errors.orderStatus }}</label>
+                                            </div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                <label for="Description">@T("Təsvir", "Description", "Описание")</label>
+                                                <textarea class="form-control" rows="3" v-model="state.description"></textarea>
+                                                <label class="text-danger">{{ state.errors.description }}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="ComplexDiv" :style="{ display: state.showComplexDiv ? 'block' : 'none' }">
+                        <div class="row mt-3">
+                            <div class="col-md-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5>@T("Alış sifarişi maddəsi", "Purchase Order Item", "Позиция заказа на закупку")</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="grid-container">
+                                                    <div ref="secondaryGridRef"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col-md-12">
+                                <div class="card shadow-sm">
+                                    <div class="card-header text-white">
+                                        <h5 class="mb-0">@T("Ödəniş xülasəsi", "Payment Summary", "Сводка платежа")</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row justify-content-end">
+                                            <div class="col-md-6">
+                                                <div class="d-flex justify-content-between py-2 border-bottom">
+                                                    <span class="fw-bold">@T("Aralıq cəm", "Subtotal", "Промежуточный итог")</span>
+                                                    <span id="SubTotalAmount">{{ state.subTotalAmount }}</span>
+                                                </div>
+                                                <div class="d-flex justify-content-between py-2 border-bottom">
+                                                    <span class="fw-bold">@T("Vergi", "Tax", "Налог")</span>
+                                                    <span id="TaxAmount">{{ state.taxAmount }}</span>
+                                                </div>
+                                                <div class="d-flex justify-content-between py-2">
+                                                    <span class="fw-bold">@T("Yekun məbləğ", "Total Amount", "Итоговая сумма")</span>
+                                                    <span id="TotalAmount" class="fw-bold text-success">{{ state.totalAmount }}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@T("Bağla", "Close", "Закрыть")</button>
+                    <button type="button"
+                            id="MainSaveButton"
+                            class="btn"
+                            v-bind:class="state.deleteMode ? 'btn-danger' : 'btn-primary'"
+                            v-on:click="handler.handleSubmit"
+                            v-bind:disabled="state.isSubmitting">
+                        <span class="spinner-border spinner-border-sm me-2" v-if="state.isSubmitting" role="status" aria-hidden="true"></span>
+                        <span v-if="!state.isSubmitting">{{ state.deleteMode ? '@T("Sil", "Delete", "Удалить")' : '@T("Yadda saxla", "Save", "Сохранить")' }}</span>
+                        <span v-else>{{ state.deleteMode ? '@T("Silinir...", "Deleting...", "Удаление...")' : '@T("Saxlanılır...", "Saving...", "Сохранение...")' }}</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/FrontEnd/Pages/PurchaseOrders/PurchaseOrderList.cshtml.js"></script>
+}

@@ -1,0 +1,129 @@
+﻿@page
+@{
+    var __uic = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    string T(string az, string en, string ru) => __uic == "en" ? en : (__uic == "ru" ? ru : az);
+    ViewData["Title"] = T("Silinmə siyahısı", "Scrapping List", "Список списания");
+}
+
+<div id="app" v-cloak>
+    <div class="row">
+        <div class="col-12">
+            <div class="grid-container">
+                <div ref="mainGridRef"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" ref="mainModalRef" id="MainModal" aria-hidden="true" tabindex="-1" data-bs-focus="false" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">{{ state.mainTitle }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" v-model="state.id" id="Id" name="Id" />
+                    <form>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5>@T("Əsas məlumat","Main Info","Основная информация")</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row mb-2">
+                                            <div class="col-md-6">
+                                                <label for="ScrappingDate">@T("Silinmə tarixi","Scrapping Date","Дата списания")</label>
+                                                <input ref="scrappingDateRef">
+                                                <label class="text-danger">{{ state.errors.scrappingDate }}</label>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="Number">@T("Nömrə","Number","Номер")</label>
+                                                <input ref="numberRef" v-model="state.number" readonly>
+                                            </div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col-md-6">
+                                                <label for="WarehouseId">@T("Anbar","Warehouse","Склад")</label>
+                                                <div ref="warehouseIdRef"></div>
+                                                <label class="text-danger">{{ state.errors.warehouseId }}</label>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="Status">@T("Status","Status","Статус")</label>
+                                                <div ref="statusRef"></div>
+                                                <label class="text-danger">{{ state.errors.status }}</label>
+                                            </div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                <label for="Description">@T("Təsvir","Description","Описание")</label>
+                                                <textarea class="form-control" rows="3" v-model="state.description"></textarea>
+                                                <label class="text-danger">{{ state.errors.description }}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="ComplexDiv" :style="{ display: state.showComplexDiv ? 'block' : 'none' }">
+                        <div class="row mt-3">
+                            <div class="col-md-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5>@T("Çatdırılma elementi","Delivery Item","Элемент поставки")</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="grid-container">
+                                                    <div ref="secondaryGridRef"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col-md-12">
+                                <div class="card shadow-sm">
+                                    <div class="card-header text-white">
+                                        <h5 class="mb-0">@T("Xülasə","Summary","Сводка")</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row justify-content-end">
+                                            <div class="col-md-6">
+                                                <div class="d-flex justify-content-between py-2">
+                                                    <span class="fw-bold">@T("Ümumi hərəkət","Total Movement","Общее движение")</span>
+                                                    <span id="TotalMovement" class="fw-bold text-success">{{ state.totalMovementFormatted }}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@T("Bağla","Close","Закрыть")</button>
+                    <button type="button"
+                            id="MainSaveButton"
+                            class="btn"
+                            v-bind:class="state.deleteMode ? 'btn-danger' : 'btn-primary'"
+                            v-on:click="handler.handleSubmit"
+                            v-bind:disabled="state.isSubmitting">
+                        <span class="spinner-border spinner-border-sm me-2" v-if="state.isSubmitting" role="status" aria-hidden="true"></span>
+                        <span v-if="!state.isSubmitting">{{ state.deleteMode ? '@T("Sil","Delete","Удалить")' : '@T("Yadda saxla","Save","Сохранить")' }}</span>
+                        <span v-else>{{ state.deleteMode ? '@T("Silinir...","Deleting...","Удаление...")' : '@T("Saxlanılır...","Saving...","Сохранение...")' }}</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/FrontEnd/Pages/Scrappings/ScrappingList.cshtml.js"></script>
+}
